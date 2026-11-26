@@ -110,7 +110,7 @@ export async function sendContactNotificationEmail(ngo: NGO, contact: ContactSub
     try {
       await resend.emails.send({
         from: `${ngo.name} Website <${fromEmail}>`,
-        to: ['contact@thecrawlfoundation.org'],
+        to: ['thecrawlfoudation@gmail.com'],
         subject: `New Website Message: ${contact.subject}`,
         html,
       });
