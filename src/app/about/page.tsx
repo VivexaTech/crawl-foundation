@@ -8,12 +8,8 @@ import { Metadata } from 'next';
 import { getNgoFullSiteData } from '@/lib/ngo-tenant';
 import { Heart, Compass, Target, Award, Shield } from 'lucide-react';
 
-interface PageProps {
-  searchParams?: { ngo?: string };
-}
-
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export async function generateMetadata(): Promise<Metadata> {
+  const siteData = await getNgoFullSiteData();
   if (!siteData) return { title: 'About Us' };
   return {
     title: `About Us | ${siteData.ngo.name}`,
@@ -21,8 +17,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   };
 }
 
-export default async function RootAboutPage({ searchParams }: PageProps) {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export default async function RootAboutPage() {
+  const siteData = await getNgoFullSiteData();
 
   if (!siteData) {
     notFound();

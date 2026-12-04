@@ -1,4 +1,3 @@
-import { headers } from 'next/headers';
 import { db } from './db';
 import { NGO, SiteSettings, HomepageContent, Activity, TeamMember, GalleryItem, DonationPurpose, DonationPaymentSettings } from '../types/database';
 
@@ -14,44 +13,23 @@ export interface NgoSiteData {
 }
 
 /**
- * Extract and normalize incoming host from Next.js request headers.
- */
-export function getIncomingHost(): string {
-  try {
-    const headersList = headers();
-    const hostHeader = headersList.get('x-forwarded-host') || headersList.get('host') || '';
-    return hostHeader.split(':')[0].toLowerCase().trim().replace(/^www\./, '');
-  } catch (e) {
-    return '';
-  }
-}
-
-/**
- * Resolve NGO by incoming domain or fallback identifier.
+ * Resolve NGO by slug or default static organization.
  * Inactive or soft-deleted organizations return null.
  */
 export async function resolveCurrentNgo(explicitDomainOrSlug?: string): Promise<NGO | null> {
-  const host = (explicitDomainOrSlug || getIncomingHost() || '').trim().toLowerCase();
+  const target = (explicitDomainOrSlug || process.env.NEXT_PUBLIC_DEFAULT_NGO_SLUG || 'the-crawl-foundation').trim().toLowerCase();
 
-  if (host) {
-    // 1. Match by domain mapping
-    const ngoByDomain = await db.getNgoByDomain(host);
+  if (target) {
+    const ngoByDomain = await db.getNgoByDomain(target);
     if (ngoByDomain) return ngoByDomain;
 
-    // 2. Match by slug as internal fallback
-    const ngoBySlug = await db.getNgoBySlug(host);
+    const ngoBySlug = await db.getNgoBySlug(target);
     if (ngoBySlug && !ngoBySlug.deleted_at && ngoBySlug.status === 'active') {
       return ngoBySlug;
     }
   }
 
-  // 3. Fallback for localhost in local development
-  if (!host || host === 'localhost' || host === '127.0.0.1') {
-    const defaultSlug = process.env.NEXT_PUBLIC_DEFAULT_NGO_SLUG || 'the-crawl-foundation';
-    return await db.getNgoBySlug(defaultSlug);
-  }
-
-  return null;
+  return await db.getNgoBySlug('the-crawl-foundation');
 }
 
 /**

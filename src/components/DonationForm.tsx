@@ -152,43 +152,49 @@ export default function DonationForm({
     }
   };
 
-  // Handle Transfer Declaration submission
+  // Handle Transfer Declaration submission (Static direct mailto/WhatsApp)
   const handleDeclarationSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setDeclarationError(null);
+
+    if (!isAnonymous && !donorName.trim()) {
+      setDeclarationError('Donor name is required unless donating anonymously.');
+      return;
+    }
+    if (requires80g && !donorPan.trim()) {
+      setDeclarationError('PAN is required for claiming Section 80G tax deductions.');
+      return;
+    }
+
     setSubmittingDeclaration(true);
 
     try {
-      const res = await fetch('/api/donations/record', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          amount,
-          donor_name: donorName,
-          donor_email: donorEmail,
-          donor_phone: donorPhone,
-          donor_pan: donorPan,
-          purpose_id: selectedPurposeId,
-          purpose_name: purposes.find((p) => p.id === selectedPurposeId)?.name || 'General Support',
-          payment_method: activeTab === 'bank' ? 'Bank Transfer' : activeTab === 'qr' ? 'UPI QR Scan' : 'UPI App',
-          transaction_ref: transactionRef,
-          requires_80g: requires80g,
-          is_anonymous: isAnonymous,
-          notes,
-        }),
-      });
+      const refNum = `TCF-DIR-${new Date().getFullYear()}-${Math.floor(10000 + Math.random() * 90000)}`;
+      const purposeName = purposes.find((p) => p.id === selectedPurposeId)?.name || 'General Support';
+      const method = activeTab === 'bank' ? 'Bank Transfer' : activeTab === 'qr' ? 'UPI QR Scan' : 'UPI App';
+      const targetEmail = settings.email || 'thecrawlfoudation@gmail.com';
 
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setDeclarationSuccess({
-          receiptNumber: data.receiptNumber,
-          message: data.message,
-        });
-      } else {
-        setDeclarationError(data.error || 'Failed to submit declaration details.');
-      }
+      const summary = [
+        `Reference: ${refNum}`,
+        `Amount: INR ${amount}`,
+        `Purpose: ${purposeName}`,
+        `Payment Method: ${method}`,
+        `UTR / Transaction Ref: ${transactionRef}`,
+        `Donor Name: ${isAnonymous ? 'Anonymous' : donorName}`,
+        `Email: ${donorEmail}`,
+        `Phone: ${donorPhone || 'N/A'}`,
+        `80G Required: ${requires80g ? `Yes (PAN: ${donorPan})` : 'No'}`,
+        notes ? `Notes: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      window.location.href = `mailto:${targetEmail}?subject=${encodeURIComponent(`Donation Transfer Details - ${refNum}`)}&body=${encodeURIComponent(summary)}`;
+
+      setDeclarationSuccess({
+        receiptNumber: refNum,
+        message: 'Your email client has been opened with your transfer details. Please send the email (or share your UTR via WhatsApp) so our accounts team can verify and issue your Section 80G receipt.',
+      });
     } catch (err: any) {
-      setDeclarationError('Network error while recording details. Please verify your connection.');
+      setDeclarationError('Unable to prepare transfer summary. Please email us directly with your UTR.');
     } finally {
       setSubmittingDeclaration(false);
     }

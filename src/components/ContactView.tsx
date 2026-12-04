@@ -37,28 +37,15 @@ export default function ContactView({ ngo, settings }: ContactViewProps) {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ngoId: ngo.id,
-          name,
-          email,
-          phone,
-          subject,
-          message,
-        }),
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || 'Failed to submit inquiry');
-      }
-
+      const targetEmail = settings.email || 'thecrawlfoudation@gmail.com';
+      const mailSubject = encodeURIComponent(`[Website Inquiry] ${subject || 'General Inquiry'} - ${name}`);
+      const mailBody = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\nSubject: ${subject}\n\nMessage:\n${message}`
+      );
+      window.location.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
       setSubmitted(true);
     } catch (err: any) {
-      setErrorMessage(err.message || 'An error occurred while submitting your message.');
+      setErrorMessage(err.message || 'An error occurred while preparing your message.');
     } finally {
       setLoading(false);
     }

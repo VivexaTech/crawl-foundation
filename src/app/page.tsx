@@ -13,12 +13,8 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getNgoFullSiteData } from '@/lib/ngo-tenant';
 
-interface PageProps {
-  searchParams?: { ngo?: string };
-}
-
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export async function generateMetadata(): Promise<Metadata> {
+  const siteData = await getNgoFullSiteData();
   if (!siteData) {
     return { title: 'Organization Not Found' };
   }
@@ -36,8 +32,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   };
 }
 
-export default async function RootHomePage({ searchParams }: PageProps) {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export default async function RootHomePage() {
+  const siteData = await getNgoFullSiteData();
 
   if (!siteData) {
     notFound();

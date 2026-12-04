@@ -9,11 +9,17 @@ import { Metadata } from 'next';
 
 interface PageProps {
   params: { slug: string };
-  searchParams?: { ngo?: string };
 }
 
-export async function generateMetadata({ params, searchParams }: PageProps): Promise<Metadata> {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export async function generateStaticParams() {
+  const siteData = await getNgoFullSiteData();
+  if (!siteData) return [];
+  const pages = await db.getPages(siteData.ngo.id, true);
+  return pages.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const siteData = await getNgoFullSiteData();
   if (!siteData) return { title: 'Page Not Found' };
   const page = await db.getPageBySlug(siteData.ngo.id, params.slug);
   if (!page || !page.is_published) return { title: 'Page Not Found' };
@@ -23,8 +29,8 @@ export async function generateMetadata({ params, searchParams }: PageProps): Pro
   };
 }
 
-export default async function RootCustomPage({ params, searchParams }: PageProps) {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export default async function RootCustomPage({ params }: PageProps) {
+  const siteData = await getNgoFullSiteData();
 
   if (!siteData) {
     notFound();

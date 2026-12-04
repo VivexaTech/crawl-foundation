@@ -7,12 +7,8 @@ import { notFound } from 'next/navigation';
 import { Metadata } from 'next';
 import { getNgoFullSiteData } from '@/lib/ngo-tenant';
 
-interface PageProps {
-  searchParams?: { ngo?: string };
-}
-
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export async function generateMetadata(): Promise<Metadata> {
+  const siteData = await getNgoFullSiteData();
   if (!siteData) return { title: 'Our Work' };
   return {
     title: `Our Work & Initiatives | ${siteData.ngo.name}`,
@@ -20,8 +16,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   };
 }
 
-export default async function RootActivitiesPage({ searchParams }: PageProps) {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export default async function RootActivitiesPage() {
+  const siteData = await getNgoFullSiteData();
 
   if (!siteData) {
     notFound();

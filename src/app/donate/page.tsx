@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import DonationForm from '@/components/DonationForm';
@@ -8,12 +8,8 @@ import { Metadata } from 'next';
 import { getNgoFullSiteData } from '@/lib/ngo-tenant';
 import { ShieldCheck, HeartHandshake, FileCheck, CheckCircle2 } from 'lucide-react';
 
-interface PageProps {
-  searchParams?: { amount?: string; ngo?: string };
-}
-
-export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export async function generateMetadata(): Promise<Metadata> {
+  const siteData = await getNgoFullSiteData();
   if (!siteData) return { title: 'Donate' };
   return {
     title: `Make a Donation | ${siteData.ngo.name}`,
@@ -21,9 +17,8 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
   };
 }
 
-export default async function RootDonatePage({ searchParams }: PageProps) {
-  const initialAmount = searchParams?.amount ? Number(searchParams.amount) : undefined;
-  const siteData = await getNgoFullSiteData(searchParams?.ngo);
+export default async function RootDonatePage() {
+  const siteData = await getNgoFullSiteData();
 
   if (!siteData) {
     notFound();
@@ -62,13 +57,14 @@ export default async function RootDonatePage({ searchParams }: PageProps) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Main Donation Form (8 Cols) */}
             <div className="lg:col-span-8">
-              <DonationForm 
-                ngo={ngo} 
-                settings={settings} 
-                paymentSettings={paymentSettings}
-                purposes={purposes} 
-                initialAmount={initialAmount} 
-              />
+              <Suspense fallback={<div className="bg-white rounded-3xl p-8 border border-[#E8E5DE] text-center text-sm text-[#73777D]">Loading donation options...</div>}>
+                <DonationForm 
+                  ngo={ngo} 
+                  settings={settings} 
+                  paymentSettings={paymentSettings}
+                  purposes={purposes} 
+                />
+              </Suspense>
             </div>
 
             {/* Trust & Transparency Sidebar (4 Cols) */}

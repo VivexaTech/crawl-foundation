@@ -1,43 +1,24 @@
 'use client';
 
-import React, { useEffect, useState, Suspense } from 'react';
+import React, { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { 
-  Building2, 
   ArrowLeft, 
   ShieldCheck, 
-  CheckCircle2, 
-  FileCheck,
   Phone,
   Mail,
   HeartHandshake
 } from 'lucide-react';
-import { NGO, SiteSettings } from '@/types/database';
+import { CRAWL_NGO_ID, initialNgos, initialSiteSettings } from '@/lib/data-store';
 
 function DonationSuccessInner() {
   const searchParams = useSearchParams();
   const receiptParam = searchParams.get('receipt') || searchParams.get('id');
 
-  const [siteData, setSiteData] = useState<{ ngo: NGO; settings: SiteSettings } | null>(null);
-
-  useEffect(() => {
-    async function loadData() {
-      try {
-        const res = await fetch('/api/site-data');
-        if (res.ok) {
-          const json = await res.json();
-          setSiteData(json);
-        }
-      } catch (e) {
-        console.error(e);
-      }
-    }
-    loadData();
-  }, []);
-
-  const ngoName = siteData?.ngo?.name || 'The Crawl Foundation';
-  const settings = siteData?.settings;
+  const ngo = initialNgos.find((n) => n.id === CRAWL_NGO_ID) || initialNgos[0];
+  const settings = initialSiteSettings[CRAWL_NGO_ID];
+  const ngoName = ngo?.name || 'The Crawl Foundation';
 
   return (
     <div className="min-h-screen bg-[#FCFBF8] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
