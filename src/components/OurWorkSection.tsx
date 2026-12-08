@@ -36,7 +36,7 @@ export default function OurWorkSection({ ngo, activities }: OurWorkSectionProps)
               Our Work on the Ground
             </h2>
             <p className="text-base text-[#73777D] mt-2 max-w-xl font-body">
-              Authentic humanitarian initiatives conducted directly across Dehradun and surrounding Himalayan foothill communities.
+              Authentic humanitarian initiatives conducted directly across pan India communities.
             </p>
           </div>
 

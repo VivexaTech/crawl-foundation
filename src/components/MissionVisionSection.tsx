@@ -14,7 +14,7 @@ export default function MissionVisionSection({ content }: MissionVisionSectionPr
       icon: BookOpen,
       title: 'Foundational Education',
       accentColor: 'text-[#087FC1] bg-[#087FC1]/10',
-      description: 'Conducting remedial learning drives, distributing school bags, notebooks, and learning materials to children in Dehradun settlements.',
+      description: 'Conducting remedial learning drives, distributing school bags, notebooks, and learning materials to children in pan India settlements.',
     },
     {
       icon: Stethoscope,
@@ -49,7 +49,7 @@ export default function MissionVisionSection({ content }: MissionVisionSectionPr
             Driven by Compassion, Guided by Purpose
           </h2>
           <p className="text-base text-[#73777D] mt-3 leading-relaxed font-body">
-            Registered as a Healthcare and Educational Charitable Trust in Dehradun, our work is dedicated to delivering transparent, direct grassroots impact where it is needed most.
+            Registered as a Healthcare and Educational Charitable Trust in Dehradun, Uttarakhand, our work is dedicated to delivering transparent, direct grassroots impact where it is needed most.
           </p>
         </div>
 

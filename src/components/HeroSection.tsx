@@ -127,7 +127,7 @@ export default function HeroSection({ ngo, content }: HeroSectionProps) {
                   </div>
                   <p className="text-xs sm:text-sm font-medium leading-snug text-[#FCFBF8]">
                     {ngo.slug === 'the-crawl-foundation' 
-                      ? 'Field learning & nutrition drive with children in Dehradun, led by Mrs. Vimmy Kaul & volunteers.' 
+                      ? 'Field learning & nutrition drive with children in Faridabad, led by Mrs. Vimmy Kaul & volunteers.' 
                       : `${ngo.name} grassroots community empowerment and field outreach programs.`}
                   </p>
                 </div>
@@ -141,7 +141,7 @@ export default function HeroSection({ ngo, content }: HeroSectionProps) {
                   </div>
                   <div>
                     <div className="text-xs font-bold text-[#172B4D]">Direct Field Delivery</div>
-                    <div className="text-[11px] text-[#73777D]">Dehradun & surrounding foothill areas</div>
+                    <div className="text-[11px] text-[#73777D]">Faridabad & pan India communities</div>
                   </div>
                 </div>
                 <div className="text-right">

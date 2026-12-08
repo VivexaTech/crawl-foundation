@@ -32,7 +32,7 @@ export default function DonationCTA({ ngo, content }: DonationCTAProps) {
         {/* Subtitle */}
         <p className="text-base sm:text-lg text-[#F5F2EA]/85 max-w-2xl mx-auto mt-4 leading-relaxed font-body">
           {content.cta_banner_subtitle ||
-            'Support child education, healthcare drives, and immediate relief kits. Transparently accounted and directly deployed on the ground in Dehradun.'}
+            'Support child education, healthcare drives, and immediate relief kits. Transparently accounted and directly deployed on the ground pan India.'}
         </p>
 
         {/* Amount Selector Pills */}
