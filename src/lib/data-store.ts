@@ -280,7 +280,7 @@ export const initialActivities: Activity[] = [
     featured_image_url: '/images/activity/children-drive.jpg',
     gallery_images: ['/images/activity/children-drive.jpg'],
     location: 'Faridabad Settlement Clusters',
-    activity_date: '2024-02-15',
+    activity_date: '2025-02-15',
     status: 'completed',
     is_featured: true,
     is_published: true,
@@ -301,7 +301,7 @@ export const initialActivities: Activity[] = [
       '/images/gallery/hospital-outreach-medical-team.jpg'
     ],
     location: 'Hospital Medical Wards & Clinics, New Delhi',
-    activity_date: '2024-03-12',
+    activity_date: '2025-03-12',
     status: 'completed',
     is_featured: true,
     is_published: true,
@@ -377,7 +377,7 @@ export const initialGalleryItems: GalleryItem[] = [
     caption: 'The Crawl Foundation volunteer providing immediate comfort, medication support, and warm blankets to an elderly patient during our New Delhi hospital outreach rounds.',
     category: 'Healthcare Support',
     image_url: '/images/gallery/hospital-bedside-patient-support.jpg',
-    event_date: '2024-03-12',
+    event_date: '2025-03-12',
     is_featured: true,
     is_published: true,
     display_order: 1
@@ -389,7 +389,7 @@ export const initialGalleryItems: GalleryItem[] = [
     caption: 'An elderly patient in a medical ward extending heartfelt gratitude and blessings to our volunteer team following the distribution of emergency patient supplies.',
     category: 'Healthcare Support',
     image_url: '/images/gallery/hospital-ward-patient-care.jpg',
-    event_date: '2024-03-12',
+    event_date: '2025-03-12',
     is_featured: true,
     is_published: true,
     display_order: 2
@@ -401,7 +401,7 @@ export const initialGalleryItems: GalleryItem[] = [
     caption: 'Our active trustees and volunteers in official Crawl Foundation jerseys visiting hospital wards to ensure indigent patients receive medicine and blanket relief.',
     category: 'Healthcare Support',
     image_url: '/images/gallery/hospital-outreach-medical-team.jpg',
-    event_date: '2024-03-12',
+    event_date: '2025-03-12',
     is_featured: true,
     is_published: true,
     display_order: 3
@@ -413,7 +413,7 @@ export const initialGalleryItems: GalleryItem[] = [
     caption: 'Founder & volunteers of The Crawl Foundation directly distributing bundles of fresh, warm winter clothes to children and mothers living in roadside slum settlements.',
     category: 'Relief & Warmth',
     image_url: '/images/gallery/community-clothes-distribution-drive.jpg',
-    event_date: '2024-01-25',
+    event_date: '2025-01-25',
     is_featured: true,
     is_published: true,
     display_order: 4
@@ -437,7 +437,7 @@ export const initialGalleryItems: GalleryItem[] = [
     caption: 'Handing out woolen sweaters, jackets, and clean clothing to young girls and boys to protect them from harsh weather conditions.',
     category: 'Child Welfare',
     image_url: '/images/gallery/underprivileged-children-clothes-relief.jpg',
-    event_date: '2024-01-25',
+    event_date: '2025-01-25',
     is_featured: true,
     is_published: true,
     display_order: 6
@@ -449,7 +449,7 @@ export const initialGalleryItems: GalleryItem[] = [
     caption: 'The Crawl Foundation team and Mrs. Vimmy Kaul with children during an interactive on-ground learning and nutrition session.',
     category: 'Community Drives',
     image_url: '/images/activity/children-drive.jpg',
-    event_date: '2024-02-15',
+    event_date: '2025-02-15',
     is_featured: true,
     is_published: true,
     display_order: 7
